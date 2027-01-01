@@ -43,5 +43,9 @@ jobs:
         run: npm run build
       - name: Smoke HTTP do build
         run: npm run test:smoke
+      - name: Instalar Chromium para E2E
+        run: npx playwright install --with-deps chromium
+      - name: Onboarding E2E
+        run: npm run test:e2e
       - name: Vulnerabilidades de dependencias
         run: npm audit --audit-level=high

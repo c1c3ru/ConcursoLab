@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function Home() {
   return (
     <main className="shell">
@@ -9,6 +11,7 @@ export default function Home() {
           Um espaço para organizar os estudos, praticar questões e acompanhar o progresso
           em concursos públicos de Tecnologia da Informação.
         </p>
+      <Link className="primary cta" href="/onboarding">Montar meu perfil</Link>
       </section>
       <section aria-labelledby="tracks">
         <h2 id="tracks">Trilhas previstas</h2>

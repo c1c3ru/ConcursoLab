@@ -33,3 +33,10 @@ O `.env.example` reserva nomes vazios para CL-008; não é necessário preencher
 Com o servidor local iniciado, abra `/onboarding` (ou “Montar meu perfil” na home).
 O rascunho permanece apenas no navegador; ver [especificação](../docs/specs/CL-002-onboarding.md).
 Para E2E: `npx playwright install --with-deps chromium`, `npm run build` e `npm run test:e2e`.
+
+### Plano de estudo (CL-003)
+
+Conclua o onboarding para ver um ciclo provisório de TI, com divisão explícita do
+tempo de prática, explicação e revisão. É possível editar disponibilidade e
+objetivo sem refazer o perfil. Não há banco de questões, métricas reais nem
+currículo oficial conectado nesta etapa. Ver [especificação](../docs/specs/CL-003-study-plan.md).

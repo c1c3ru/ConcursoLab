@@ -80,3 +80,6 @@ O escopo e as trilhas estão no [PRD](../PRD.md). Este complemento acrescenta:
 ## 7. Limites
 
 Uma sessão, um navegador, 31/12/2026. Não houve captura de rede (ver #11). Nada aqui descreve backend, algoritmo de recomendação ou área interna.
+
+## Rodada de fechamento
+Veja [estados residuais e retomada](REA-03-TI-fechamento.md) para a classificação estática das três chaves restantes e o controle de encerramento/reabertura de aba.

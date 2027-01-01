@@ -1,7 +1,7 @@
 # AGENTS.md — ConcursoLab
 
 ## Escopo
-Construir produto original de preparação de concursos. Não copiar código, marca, questionários, questões, imagens, bancos de dados ou ativos de terceiros. Pesquisa externa documenta aspectos observáveis, não licença nem backend confirmado. Nunca contornar login/paywall ou usar credenciais de terceiros.
+Construir produto original de preparação exclusivamente para concursos de TI. Matérias comuns entram somente quando pertinentes a um cargo de TI; não adicionar carreiras externas à TI. Usar editais oficiais, distinguir cargo, especialidade e conteúdo programático e versionar a proveniência. Não copiar código, marca, questionários, questões, imagens, bancos de dados ou ativos de terceiros. Pesquisa externa documenta aspectos observáveis, não licença nem backend confirmado. Nunca contornar login/paywall ou usar credenciais de terceiros.
 
 ## Fluxo de engenharia
 - Antes de começar, conferir issue, PR, branch e trabalhos concorrentes. Criar branch isolada, especificação/critério de aceite e plano pequeno.

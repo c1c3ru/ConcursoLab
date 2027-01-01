@@ -14,4 +14,13 @@ Prioridade P0 = bloqueador do MVP; P1 = essencial depois da base; P2 = posterior
 | CL-008 | P0 | Conta, autorização, privacidade e exclusão | CL-001 |
 | CL-009 | P1 | QA ponta a ponta, acessibilidade e piloto | CL-002–008 |
 
+## Pesquisa (REA)
+
+| ID | Prioridade | Entrega | Issue |
+|---|---|---|---|
+| REA-03 | P1 | Bifurcações do onboarding, recorte TI | #10 |
+| REA-04 | P2 | Captura de rede e cobertura estática | #11 |
+| REA-05 | P1 | Consolidação da arquitetura e rastreio até requisitos | #12 |
+| REA-06 | P2 | Área do aluno, bloqueada até autorização | #13 |
+
 O recorte curricular é exclusivamente TI. CL-002 fixa a carreira; CL-003 considera cargo e edital versionado (incluindo ausência de edital); CL-004 mantém tópicos específicos e comuns pertinentes, com fontes oficiais e questões de direitos verificados. CL-005–009 conservam suas dependências e passam a usar fixtures de TI. Não promover as projeções de tempo da referência a um algoritmo próprio comprovado. Documentar cada decisão e conferir o backend por testes próprios. Priorizar do simples ao complexo sem duplicar branches/issues.

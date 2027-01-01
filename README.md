@@ -9,6 +9,7 @@ Plataforma independente para preparação exclusivamente para concursos público
 - [Relatório REA 01: superfície pública](docs/research/REA-01.md)
 - [Relatório REA 02: jornada de onboarding](docs/research/REA-02.md)
 - [Relatório REA 03: trilhas de TI e recorte curricular](docs/research/REA-03-TI.md)
+- [Complemento do REA 03: escolaridade, projeção e persistência](docs/research/REA-03-TI-complemento.md)
 - [PRD inicial](docs/PRD.md)
 - [Plano de desenvolvimento](docs/BACKLOG.md)
 - [Práticas de engenharia e qualidade](AGENTS.md)

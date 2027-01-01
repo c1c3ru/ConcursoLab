@@ -12,6 +12,7 @@ Plataforma independente para preparação exclusivamente para concursos público
 - [PRD inicial](docs/PRD.md)
 - [Plano de desenvolvimento](docs/BACKLOG.md)
 - [Práticas de engenharia e qualidade](AGENTS.md)
+- [CI e segurança inicial](docs/CI.md)
 
 ## Objetivos do MVP
 

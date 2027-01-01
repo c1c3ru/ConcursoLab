@@ -1,0 +1,30 @@
+{
+  "name": "concursolab-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome lint --error-on-warnings app tests scripts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node scripts/run-tests.mjs tests/*.test.ts",
+    "test:smoke": "node scripts/run-tests.mjs tests/smoke.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -310,7 +310,7 @@ export function fromExtraction(data: unknown, level: Question["level"]) {
 	return { drafts, skipped };
 }
 
-function toPublic(q: Question): PublicQuestion {
+export function toPublic(q: Omit<Question, "review">): PublicQuestion {
 	return {
 		id: q.id,
 		version: q.version,

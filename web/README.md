@@ -40,3 +40,15 @@ Conclua o onboarding para ver um ciclo provisório de TI, com divisão explícit
 tempo de prática, explicação e revisão. É possível editar disponibilidade e
 objetivo sem refazer o perfil. Não há banco de questões, métricas reais nem
 currículo oficial conectado nesta etapa. Ver [especificação](../docs/specs/CL-003-study-plan.md).
+
+### Prática (CL-005)
+
+A rota `/practice` resolve uma sessão curta e mostra a correção após cada resposta.
+O catálogo real está vazio; para ver o fluxo com questões de demonstração:
+
+```sh
+CONCURSOLAB_DEMO=1 npm run dev
+```
+
+As sessões ficam na memória do servidor e somem quando ele reinicia. Ver
+[especificação](../docs/specs/CL-005-sessao-pratica.md).

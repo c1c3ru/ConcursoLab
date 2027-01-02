@@ -1,6 +1,6 @@
-# PRD — ConcursoLab (v0.2 — TI exclusiva)
+# PRD — ConcursoLab (v0.3 — TI exclusiva)
 
-Status: proposta inicial, sem implementação. A documentação de pesquisa registra observações de um serviço de referência; decisões deste PRD são próprias do ConcursoLab.
+Status: proposta inicial, sem implementação. A documentação de pesquisa registra observações de um serviço de referência; decisões deste PRD são próprias do ConcursoLab. v0.3 incorpora apenas as implicações dos REAs 04, 05 e 06 (docs/research/REA-04.md, REA-05.md, REA-06.md — nas PRs abertas #23, #24 e #25, não mergeadas); sem mudança de escopo do MVP.
 
 ## 1. Problema e objetivos
 Candidatos a concursos de TI precisam saber o que estudar, praticar com material confiável, revisar no tempo certo e perceber evolução sem depender de volume excessivo ou métricas ilusórias.
@@ -12,7 +12,7 @@ Candidatos a concursos de TI precisam saber o que estudar, praticar com material
 ## 2. Escopo do MVP
 | Área | Requisito | Aceite mínimo |
 |---|---|---|
-| Perfil | Escolaridade, cargo e especialidade de TI, região/banca/edital opcionais, experiência, disponibilidade | Fluxo ramificado, retrocesso preserva resposta, sem bloqueio de preferências opcionais. |
+| Perfil | Escolaridade, cargo e especialidade de TI, região/banca/edital opcionais, experiência, disponibilidade | Fluxo ramificado, retrocesso preserva resposta, sem bloqueio de preferências opcionais. Troca de escolaridade revalida trilhas/cargos incompatíveis, com aviso (regra R2, §4.2). Respostas guardadas separadas da posição no fluxo; retomar no próximo passo pendente (regra R4, §4.2). |
 | Planejamento | Plano explicável a partir de objetivos e tempo | Mesmo perfil/regras gera mesmo plano; edição recalcula sem apagar histórico; explicitar dados ausentes. |
 | Questões | Catálogo de TI com matéria/assunto, tipo, opções, resposta, explicação, fonte/licença e vínculo curricular | Importar apenas registros válidos; sem vazamento antecipado da resposta. |
 | Prática | Sessões curtas com resposta, correção e explicação | Uma tentativa por resposta submetida de forma idempotente; resultado e explicação após responder. |
@@ -39,6 +39,19 @@ Decisões sobre banco, autenticação, API e frontend serão registradas em ADR 
 - Conhecimentos comuns (Português, raciocínio lógico, legislação e outros) somente quando definidos no edital de TI escolhido ou em base geral explicitamente identificada. Não gerar pesos ou frequências de prova sem evidência.
 - Cada item curricular tem órgão, banca, cargo/especialidade, URL do edital oficial, data/versão de retificação e local da referência. Separar tópicos normalizados da redação original; validar direitos das questões independentemente de sua disponibilidade pública. Sem edital, apresentar plano provisório claramente rotulado.
 - Perfil não é prova de elegibilidade; conferir exigências do edital e não presumir que escolaridade selecionada habilite automaticamente o candidato.
+
+## 4.2 Regras do onboarding — implicações dos REAs (v0.3)
+
+As regras abaixo derivam apenas da observação pública do serviço de referência (REA-04, REA-05 e REA-06; cobertura 20/21 estados do onboarding; o estado `processing` não foi observado porque exige cadastro). Cada regra traz a sua proveniência; nenhuma altera o escopo do MVP (§3).
+
+- **R1 — Subcargo/especialidade só quando muda o plano.** Perguntar o subcargo ou a especialidade dentro de uma trilha apenas quando a resposta muda matérias, banca ou edital. "Tanto faz / qualquer um / ainda não sei" é resposta válida e leva ao plano generalista da trilha, nunca a um beco sem saída. Nunca perguntar o subcargo duas vezes. *Proveniência: REA-04 §3.3; REA-05 §3.4 (follow-up confirmado em 5 trilhas policiais e em Educação / "Dar aula de uma matéria"; 7 trilhas sem follow-up vão direto a `state`).*
+- **R2 — Revalidar a trilha quando a escolaridade mudar, com aviso.** Ao baixar ou subir a escolaridade depois de escolher trilha/cargo, revalidar a escolha: se ficar incompatível, avisar e oferecer manter ou trocar — nunca manter em silêncio uma escolha incompatível com CONTINUAR habilitado. *Proveniência: REA-04 §5 — na referência, a trilha incompatível continuava marcada sem aviso em 3 trocas testadas; isto é um defeito observado, não um padrão a copiar.*
+- **R3 — Ordem região ↔ banca por regra explícita.** Órgão/banca conhecido (cargo específico com banca definida) → perguntar a banca primeiro; preparação geral → perguntar a região primeiro. *Proveniência: REA-06 §2 e §4 — os 5 fluxos testados (PF Agente/Escrivão/Delegado, Receita Federal, INSS) foram todos para `board-intent` sem passar por `state`. **Ressalva:** a rota vem com a ressalva estreita do REA-06 §3 — a limpeza total do perfil não foi possível, por isso uma hipotética resposta de `state` herdada de sessão anterior não foi descartada; a regra é [Provável], não provada sem ressalva. A ordem deve ser decidida por esta regra explícita, não por acidente de estado persistido.*
+- **R4 — Respostas separadas da posição no fluxo.** Guardar as respostas separadas da posição no fluxo; ao voltar, retomar no próximo passo pendente, sem recomeçar do zero e sem repetir perguntas já respondidas. *Proveniência: REA-05 §5 (reload, URL direta e homepage mantêm as respostas; a posição no fluxo não é retomada) e REA-06 §4.*
+- **R5 — Textos fixos por passo e versão.** O texto de cada passo do onboarding é fixo por versão; sem variantes silenciosas entre sessões ou caminhos. *Proveniência: REA-06 §4 — o mesmo passo (`board-intent`) mostrou textos e opções diferentes entre sessões; causa não verificada (caminho ou variante A/B).*
+- **R6 — Cargo ainda desconhecido não recolhe dado.** Quem ainda não sabe o cargo vai para a trilha generalista de TI, sem pergunta adicional nesse passo. *Proveniência: REA-04 §2; REA-05 §2 (`general-career` existe nos três níveis de escolaridade, tela informativa, sem pergunta).*
+
+**Sem alteração de escopo:** os REAs confirmam as exclusões do §3 — assinatura/pagamento, ranking competitivo e correção de redação por IA continuam fora do MVP (REA-04 §7). Nenhum peso, frequência ou fórmula foi acrescentado: os REAs não fornecem esses dados.
 
 ## 5. Segurança, LGPD, acessibilidade
 Minimização, consentimento específico quando aplicável, retenção e exclusão; não guardar senha em texto ou segredos no repositório. Isolamento de usuário e autorização no servidor. WCAG como objetivo de engenharia, com teste de teclado, contraste, foco e leitor de tela; não declarar conformidade sem evidência.

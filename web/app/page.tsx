@@ -12,6 +12,7 @@ export default function Home() {
           em concursos públicos de Tecnologia da Informação.
         </p>
       <Link className="primary cta" href="/onboarding">Montar meu perfil</Link>
+      <Link className="secondary cta" href="/practice">Praticar questões</Link>
       </section>
       <section aria-labelledby="tracks">
         <h2 id="tracks">Trilhas previstas</h2>
@@ -28,7 +29,7 @@ export default function Home() {
         </ul>
         <p className="note">As trilhas são propostas. O conteúdo e a elegibilidade dependerão do edital.</p>
       </section>
-      <footer>Monte um perfil e veja um plano provisório de estudos. A prática integrada e as métricas reais ainda não estão disponíveis.</footer>
+      <footer>Monte um perfil e veja um plano provisório de estudos. As questões revisadas e as métricas reais ainda não estão disponíveis.</footer>
     </main>
   );
 }

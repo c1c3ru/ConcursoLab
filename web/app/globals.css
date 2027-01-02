@@ -44,3 +44,10 @@ progress { width: 100%; height: .75rem; accent-color: #11634c; }
 .profile-summary div { padding: .75rem; background: white; border-radius: .6rem; overflow-wrap: anywhere; }
 .profile-summary dt { font-weight: 700; }
 .profile-summary dd { margin: .15rem 0 0; }
+
+.study-plan { border-top: 1px solid #c6d5e1; padding-top: 1rem; }
+.plan-days { display: grid; gap: .75rem; padding: 0; list-style: none; }
+.plan-days > li { background: white; border: 1px solid #c6d5e1; padding: 1rem; border-radius: .7rem; overflow-wrap: anywhere; }
+.plan-days h3 { margin: 0; font-size: 1.05rem; }
+.plan-phases { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
+.plan-phases li { padding: .4rem .65rem; background: #e3f4eb; border-radius: .4rem; }

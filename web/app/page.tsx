@@ -28,7 +28,7 @@ export default function Home() {
         </ul>
         <p className="note">As trilhas são propostas. O conteúdo e a elegibilidade dependerão do edital.</p>
       </section>
-      <footer>Esta versão valida a arquitetura. O plano de estudos e a prática ainda não estão disponíveis.</footer>
+      <footer>Monte um perfil e veja um plano provisório de estudos. A prática integrada e as métricas reais ainda não estão disponíveis.</footer>
     </main>
   );
 }

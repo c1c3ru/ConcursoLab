@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import StudyPlan from "../plan/StudyPlan";
 import { useEffect, useRef, useState } from "react";
 import {
 	canAdvance,
@@ -140,10 +141,34 @@ export default function Onboarding() {
 									</div>
 								)}
 							</dl>
-							<p className="note">
-								Seu perfil não comprova elegibilidade. O plano de estudos ainda
-								não está disponível.
-							</p>
+							<p className="note">Seu perfil não comprova elegibilidade.</p>
+							<div className="onboarding-actions">
+								<button
+									type="button"
+									onClick={() =>
+										setState((current) => ({
+											...current,
+											step: "minutes",
+											message: "",
+										}))
+									}
+								>
+									Editar disponibilidade
+								</button>
+								<button
+									type="button"
+									onClick={() =>
+										setState((current) => ({
+											...current,
+											step: "goal",
+											message: "",
+										}))
+									}
+								>
+									Editar objetivo
+								</button>
+							</div>
+							<StudyPlan profile={state.profile} />
 						</>
 					) : (
 						<>

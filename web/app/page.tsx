@@ -16,10 +16,13 @@ export default function Home() {
       <section aria-labelledby="tracks">
         <h2 id="tracks">Trilhas previstas</h2>
         <ul className="tracks">
-          <li>Suporte e análise de TI</li>
-          <li>Desenvolvimento de sistemas</li>
+          <li>TI geral</li>
+          <li>Técnico e suporte de TI</li>
+          <li>Analista generalista</li>
+          <li>Desenvolvimento de software</li>
           <li>Infraestrutura, redes e cloud</li>
           <li>Segurança da informação</li>
+          <li>Banco de dados</li>
           <li>Dados e inteligência artificial</li>
           <li>Governança e auditoria de TI</li>
         </ul>
